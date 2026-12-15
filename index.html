@@ -1,55 +1,368 @@
-<p>
-  <a href="mailto:sunnielin0804@gmail.com">Email：sunnielin0804@gmail.com</a> |
-  <a href="https://github.com/Sunnie-bebe" target="_blank" rel="noopener">GitHub</a>
-</p>
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sunnie | 個人簡歷與作品集</title>
+  <title>林筠馨｜個人簡歷與作品集</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 760px;
-      margin: 48px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --accent: #3b6e5c;
+      --accent-soft: #e6efe9;
+      --border: #e5e7eb;
     }
-    h1 { margin-bottom: 4px; }
-    .subtitle { color: #666; margin-top: 0; }
-    section { margin-top: 28px; }
-    h2 { border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; font-size: 1.2rem; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    /* 1. 個人資訊區塊 */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .about-text {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-list {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .contact-list a {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* 2. 技能展示區（標籤雲版） */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .tag-blue { background: #e0edff; color: #1e40af; }
+    .tag-purple { background: #f3e8ff; color: #6b21a8; }
+    .tag-green { background: #dcfce7; color: #166534; }
+    .tag-yellow { background: #fef3c7; color: #92400e; }
+    .tag-gray { background: #f1f5f9; color: #334155; }
+
+    /* 3. 學歷時間軸 */
+    .timeline {
+      border-left: 2px solid #cbd5e1;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      transition: transform 0.2s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(4px);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .timeline-stage {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.06rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* 4. 作品集卡片區塊 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      border-color: var(--accent);
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 22px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 24px 18px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Sunnie Lin</h1>
-  <p class="subtitle">資訊與醫療資訊管理背景｜關注 UI/UX 介面設計與前端體驗</p>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#about">林筠馨</a>
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#skills">技能</a>
+        <a href="#education">學歷</a>
+        <a href="#projects">作品集</a>
+        <a href="#contact">聯絡方式</a>
+      </div>
+    </nav>
+  </header>
 
-  <section>
-    <h2>關於我</h2>
-    <p>結合介面設計思考與資訊系統實作經驗，重視清楚的資訊架構、易讀性與順暢的使用者操作流程。</p>
-  </section>
+  <main>
+    <!-- 個人資訊區塊 -->
+    <section id="about" class="hero">
+      <div>
+        <h1>林筠馨</h1>
+        <div class="subtitle">資訊與醫療資訊管理背景｜關注 UI/UX 介面設計與前端體驗</div>
+        <p class="about-text">
+          結合介面設計思考與資訊系統實作經驗，重視清楚的資訊架構、易讀性與順暢的使用者操作流程。
+        </p>
+        <div class="contact-list" id="contact">
+          <a href="mailto:sunnielin0804@gmail.com">Email：sunnielin0804@gmail.com</a>
+          <a href="https://github.com/Sunnie-bebe" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>經歷與專案</h2>
-    <ul>
-      <li><strong>UI/UX 與前端專案實作：</strong>參與介面原型設計、流程規劃與網頁前端頁面建置。</li>
-      <li><strong>系統與資料應用專案：</strong>參與團隊協作開發，整合查詢介面與資料視覺化呈現。</li>
-    </ul>
-  </section>
+    <!-- 技能展示區 -->
+    <section id="skills">
+      <h2>技能</h2>
+      <div class="tags">
+        <span class="tag tag-blue">HTML / CSS</span>
+        <span class="tag tag-purple">UI/UX Wireframe & Prototype</span>
+        <span class="tag tag-green">Git 版本控制</span>
+        <span class="tag tag-yellow">Figma</span>
+        <span class="tag tag-gray">ASP.NET Core / C#</span>
+      </div>
+    </section>
 
-  <section id="skills">
-    <h2>技能</h2>
-    <div class="tags" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-      <span class="tag" style="background:#e8efff;color:#1d4ed8;padding:6px 14px;border-radius:999px;font-size:1.1rem;font-weight:600;">HTML / CSS</span>
-      <span class="tag" style="background:#f3e8ff;color:#6d28d9;padding:6px 14px;border-radius:999px;font-size:1.05rem;font-weight:600;">UI/UX Wireframe & Prototype</span>
-      <span class="tag" style="background:#dcfce7;color:#15803d;padding:5px 12px;border-radius:999px;font-size:0.95rem;font-weight:500;">Git 版本控制</span>
-      <span class="tag" style="background:#fef3c7;color:#b45309;padding:5px 12px;border-radius:999px;font-size:0.9rem;">Figma</span>
-      <span class="tag" style="background:#f1f5f9;color:#334155;padding:4px 10px;border-radius:999px;font-size:0.85rem;">ASP.NET Core / C#</span>
-    </div>
-  </section>
+    <!-- 學歷時間軸 -->
+    <section id="education">
+      <h2>學歷時間軸</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-stage">國中</div>
+          <h3>崇光女中</h3>
+          <p>建立基礎學科能力與良好學習習慣。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-stage">高中</div>
+          <h3>再興高中</h3>
+          <p>培養自主學習與跨科整合思考能力。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-stage">大學</div>
+          <h3>輔仁大學</h3>
+          <p>就讀資訊與醫療資訊相關科系，累積介面設計與資訊系統專題實作經驗。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 專案作品集展示 -->
+    <section id="projects">
+      <h2>作品集</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <span class="project-tag">系統開發・專題實作</span>
+          <h3>LINE AI 維運小幫手</h3>
+          <p>結合 LINE Bot 與查詢輔助功能，整合後端資料檢索與視覺化呈現，提升查詢與維運效率。</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">前端介面設計</span>
+          <h3>線上搶票系統</h3>
+          <p>負責網頁前端介面與操作流程設計，打造清晰易用的線上瀏覽與搶票體驗。</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">UI/UX 原型設計</span>
+          <h3>校園租借系統</h3>
+          <p>規劃校園物品租借使用者流程，使用 Figma 製作線框圖與互動介面原型。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 林筠馨｜個人簡歷網頁</p>
+  </footer>
 </body>
 </html>
